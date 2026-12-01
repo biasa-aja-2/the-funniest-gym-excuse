@@ -6,6 +6,8 @@
 
 A single-line program that writes the funniest excuse for skipping the gym today — my gym emailed "we miss you", so I told them it's not them, it's my hamstrings, we're taking a break, and the couch has custody.
 
+Bounty: [The Funniest Gym Excuse](https://make.fun/c/u-ronigrv-the-funniest-gym-excuse-59c7324c)
+
 ## Run it
 
 ```sh

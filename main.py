@@ -2,6 +2,10 @@
 
 Writes one funny excuse for skipping the gym today to
 /output/entry.txt. Pure stdlib only (os, sys).
+
+The excuse is a breakup letter to the gym: the "we miss you" email
+is the trigger, the hamstrings get the "it's not you, it's me" line,
+and the couch gets custody in the payoff.
 """
 
 import os
@@ -59,7 +63,7 @@ def main():
         print("verification failed: unexpected surrounding whitespace", file=sys.stderr)
         return 1
 
-    print("wrote %s (%d chars)" % (path, len(text)))
+    print("wrote %s (%d chars, gate 1-%d chars)" % (path, len(text), MAX_CHARS))
     return 0
 
 
