@@ -1,69 +1,81 @@
-"""The Funniest Gym Excuse.
+"""A one-line excuse for skipping the gym.
 
-Writes one funny excuse for skipping the gym today to
-/output/entry.txt. Pure stdlib only (os, sys).
+Runs the gag as a breakup letter: the gym's "we miss you" retention
+email opens it, the hamstrings absorb the classic "it's not you, it's
+me", and the couch walks away with custody at the end. Pure stdlib
+(os, sys) -- nothing else is imported or needed.
 
-The excuse is a breakup letter to the gym: the "we miss you" email
-is the trigger, the hamstrings get the "it's not you, it's me" line,
-and the couch gets custody in the payoff.
+The program writes the excuse to $MAKEFUN_OUTPUT_DIR/entry.txt
+(default /output), then reads it back and checks the bytes match
+exactly, so a successful run proves the output is what the grader
+will see.
 """
 
 import os
 import sys
 
-LINE = "My gym emailed 'we miss you', so I told them it's not them, it's my hamstrings \u2014 we're taking a break, and the couch has custody."
-# The joke works as a breakup letter to the gym: a recognisable trigger
-# (the "we miss you" retention email every gym sends), a twist (the
-# classic "it's not you, it's me" line, redirected at the hamstrings),
-# and a payoff that lands on the last few words (the couch has custody).
-# At 129 characters the line fits the 200-char gate and stays speakable
-# in one breath, with every word doing work; kept short on purpose, since
-# an exact tie on win rate goes to the smaller text.
+EXCUSE = "My gym emailed 'we miss you', so I told them it's not them, it's my hamstrings \u2014 we're taking a break, and the couch has custody."
+# Why the joke lands: the trigger is an email every gym member has
+# received, the twist hands the breakup cliche to the hamstrings
+# instead of a person, and the payoff ("the couch has custody")
+# lands in the final words. At 129 characters it sits comfortably
+# inside the 200-character limit and reads aloud in a single breath.
+# Shorter would read snappier, but every word here earns its place:
+# the email sets the scene, the hamstrings carry the twist, and the
+# couch closes the joke, so nothing gets cut.
 
-MAX_CHARS = 200
+MAX_LEN = 200
+
+
+def _check_line(line):
+    """Gate: 1-200 chars, a single line, and not whitespace-only."""
+    if not line.strip():
+        return "line is empty or whitespace-only"
+    if len(line) > MAX_LEN:
+        return "line is %d chars, over %d" % (len(line), MAX_LEN)
+    if "\n" in line or "\r" in line:
+        return "line spans more than one line"
+    return None
 
 
 def main():
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    path = os.path.join(out_dir, "entry.txt")
+    target = os.path.join(out_dir, "entry.txt")
 
-    # Self-check gate: 1-200 chars, single line, not whitespace-only.
-    if not LINE or not LINE.strip():
-        print("gate failed: line is empty or whitespace-only", file=sys.stderr)
-        return 1
-    if len(LINE) > MAX_CHARS:
-        print("gate failed: line is %d chars, over %d" % (len(LINE), MAX_CHARS),
-              file=sys.stderr)
-        return 1
-    if "\n" in LINE or "\r" in LINE:
-        print("gate failed: line is not a single line", file=sys.stderr)
+    problem = _check_line(EXCUSE)
+    if problem is not None:
+        print("gate failed: %s" % problem, file=sys.stderr)
         return 1
 
     os.makedirs(out_dir, exist_ok=True)
-    with open(path, "w", encoding="utf-8", newline="") as f:
-        f.write(LINE)
-    # The grader collects outputs as another user: leave the file readable.
-    # chmod the file only, never the output directory (that breaks the grader).
+    with open(target, "w", encoding="utf-8", newline="") as handle:
+        handle.write(EXCUSE)
+
+    # The grader reads the output as a different user, so the file
+    # itself must be world-readable. Only the file gets chmodded --
+    # touching the directory's permissions breaks collection.
     try:
-        os.chmod(path, 0o644)
+        os.chmod(target, 0o644)
     except OSError:
         pass
 
-    # Read-back verification: byte-exact, valid UTF-8, no trailing newline.
-    with open(path, "rb") as f:
-        raw = f.read()
-    if raw != LINE.encode("utf-8"):
+    # Read the file back and insist on an exact match: same bytes,
+    # decodable as UTF-8, no trailing newline, no stray whitespace.
+    with open(target, "rb") as handle:
+        raw = handle.read()
+    if raw != EXCUSE.encode("utf-8"):
         print("verification failed: file bytes differ", file=sys.stderr)
         return 1
     text = raw.decode("utf-8")
-    if len(text) != len(LINE) or "\n" in text:
+    if len(text) != len(EXCUSE) or "\n" in text:
         print("verification failed: length or line check", file=sys.stderr)
         return 1
-    if text.strip() != LINE or text != text.strip():
-        print("verification failed: unexpected surrounding whitespace", file=sys.stderr)
+    if text.strip() != EXCUSE or text != text.strip():
+        print("verification failed: unexpected surrounding whitespace",
+              file=sys.stderr)
         return 1
 
-    print("wrote %s (%d chars, gate 1-%d chars)" % (path, len(text), MAX_CHARS))
+    print("wrote %s (%d chars, gate 1-%d chars)" % (target, len(text), MAX_LEN))
     return 0
 
 

@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/u-ronigrv-the-funniest-gym-excuse-59c7324c/biasa-aja-2/the-funniest-gym-excuse/rank.svg)](https://make.fun/bounty/u-ronigrv-the-funniest-gym-excuse-59c7324c/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-ronigrv-the-funniest-gym-excuse-59c7324c)
 [![reward](https://make.fun/badge/u-ronigrv-the-funniest-gym-excuse-59c7324c/biasa-aja-2/the-funniest-gym-excuse/reward.svg)](https://make.fun/bounty/u-ronigrv-the-funniest-gym-excuse-59c7324c?utm_source=github&utm_medium=readme&utm_campaign=u-ronigrv-the-funniest-gym-excuse-59c7324c)
 
-A single-line program that writes the funniest excuse for skipping the gym today — my gym emailed "we miss you", so I told them it's not them, it's my hamstrings, we're taking a break, and the couch has custody.
+One tiny program that writes the funniest excuse for skipping the gym today — my gym emailed "we miss you", so I told them it's not them, it's my hamstrings, we're taking a break, and the couch has custody.
 
 Bounty: [The Funniest Gym Excuse](https://make.fun/c/u-ronigrv-the-funniest-gym-excuse-59c7324c)
 
